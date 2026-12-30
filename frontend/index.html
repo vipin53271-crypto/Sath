@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="hi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070709">
+<title>साथ</title>
+<link rel="icon" href="img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- 1. permission -->
+  <section class="screen" id="s-perm">
+    <div class="vhead">
+      <div class="brand"><img class="mk" src="img/lotus.png" data-brand-logo alt="">SATH · साथ</div>
+    </div>
+    <div class="marquee-bar" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item"><i class="marquee-gem"></i>SATH · साथ प्राइवेट रूम</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>पासवर्ड से सुरक्षित</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>हर बार नई सुरक्षा जाँच</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>सिर्फ़ दो लोगों के बीच</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>SATH · साथ प्राइवेट रूम</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>पासवर्ड से सुरक्षित</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>हर बार नई सुरक्षा जाँच</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>सिर्फ़ दो लोगों के बीच</span>
+      </div>
+    </div>
+    <div class="lockwrap">
+      <div class="center">
+        <div class="lockmark" style="margin:0 auto 16px"><img src="img/lotus.png" data-brand-logo alt=""></div>
+        <h1>खोलने से पहले एक बात</h1>
+      </div>
+      <div class="box">
+        <p class="small muted">यह लिंक जिसने भेजा है, उसे ये चीज़ें दिखेंगी:</p>
+        <ul>
+          <li>कब खोला — तारीख़ और समय</li>
+          <li>किस फ़ोन से खोला — डिवाइस का नाम</li>
+          <li>आप ऐप में कब-कब हैं — ऑनलाइन या आख़िरी बार कब</li>
+          <li>लोकेशन — <b>सिर्फ़ तब, जब आप नीचे अनुमति दें</b></li>
+        </ul>
+        <p class="tiny muted" style="margin-top:10px">लोकेशन न दें तो लिंक फिर भी खुलेगा। सिर्फ़ लोकेशन नहीं दिखेगी।</p>
+        <p class="tiny muted" style="margin-top:6px">बातचीत सर्वर पर सेव रहेगी। जो भी यह लिंक और पासवर्ड खोलेगा, वह इसे देख सकेगा।</p>
+      </div>
+      <div class="stack">
+        <button class="btn primary block" id="perm-allow">अनुमति दें और खोलें</button>
+        <button class="btn ghost block" id="perm-skip">लोकेशन के बिना खोलें</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. unlock -->
+  <section class="screen" id="s-unlock">
+    <div class="vhead">
+      <div class="brand"><img class="mk" src="img/lotus.png" data-brand-logo alt="">SATH · साथ</div>
+    </div>
+    <div class="marquee-bar" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item"><i class="marquee-gem"></i>SATH · साथ प्राइवेट रूम</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>पासवर्ड से सुरक्षित</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>हर बार नई सुरक्षा जाँच</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>सिर्फ़ दो लोगों के बीच</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>SATH · साथ प्राइवेट रूम</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>पासवर्ड से सुरक्षित</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>हर बार नई सुरक्षा जाँच</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>सिर्फ़ दो लोगों के बीच</span>
+      </div>
+    </div>
+    <div class="lockwrap">
+      <div class="center">
+        <div class="lockmark" style="margin:0 auto 16px"><img src="img/lotus.png" data-brand-logo alt=""></div>
+        <h1>यह लिंक प्राइवेट है</h1>
+        <p class="muted small" style="margin-top:6px">पासवर्ड डालें, तभी अंदर खुलेगा।</p>
+      </div>
+      <div>
+        <input id="pw" type="password" autocomplete="off" placeholder="पासवर्ड"
+               style="text-align:center;letter-spacing:4px;font-size:19px">
+        <p class="hint center" id="pw-err" style="color:var(--red);display:none">पासवर्ड सही नहीं है।</p>
+      </div>
+      <button class="btn primary block" id="open-btn">खोलें</button>
+      <p class="tiny muted center">साथ · दो लोगों के बीच</p>
+    </div>
+  </section>
+
+  <!-- 3. decoy album -->
+  <section class="screen" id="s-decoy">
+    <div class="vhead">
+      <div class="brand"><img class="mk" src="img/lotus.png" data-brand-logo alt="">साथ</div>
+      <div class="pill">परिवार</div>
+    </div>
+    <div class="feed" id="feed"></div>
+  </section>
+
+  <!-- 4. decoy link -->
+  <section class="screen" id="s-jump">
+    <div class="vhead">
+      <div class="brand"><img class="mk" src="img/lotus.png" data-brand-logo alt="">SATH · साथ</div>
+    </div>
+    <div class="marquee-bar" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item"><i class="marquee-gem"></i>SATH · साथ प्राइवेट रूम</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>पासवर्ड से सुरक्षित</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>हर बार नई सुरक्षा जाँच</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>सिर्फ़ दो लोगों के बीच</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>SATH · साथ प्राइवेट रूम</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>पासवर्ड से सुरक्षित</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>हर बार नई सुरक्षा जाँच</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>सिर्फ़ दो लोगों के बीच</span>
+      </div>
+    </div>
+    <div class="jump">
+      <div class="lockmark"><img src="img/lotus.png" data-brand-logo alt=""></div>
+      <h2>खोल रहे हैं…</h2>
+      <p class="muted small" id="jump-note">एक पल रुकें।</p>
+      <a class="btn ghost" id="jump-go" href="#" rel="noopener">यहाँ नहीं खुला? यहाँ दबाएँ</a>
+    </div>
+  </section>
+
+  <!-- 5. item -->
+  <section class="screen" id="s-item">
+    <div class="topbar">
+      <div class="brand" style="display:flex;align-items:center;gap:8px;font-family:var(--head);font-weight:700;font-size:16px">
+        <img class="mk" src="img/lotus.png" data-brand-logo alt="" style="width:22px">साथ
+      </div>
+      <div class="viewpill"><span id="views-txt">—</span></div>
+    </div>
+    <div style="padding:14px 16px 34px">
+      <div id="item-body"></div>
+      <p class="tiny muted" style="margin-top:16px">यह लिंक सिर्फ़ आपके लिए है। आगे भेजने पर व्यू बढ़ेंगे।</p>
+    </div>
+  </section>
+
+  <!-- 6. blocked / missing -->
+  <section class="screen" id="s-blocked">
+    <div class="vhead">
+      <div class="brand"><img class="mk" src="img/lotus.png" data-brand-logo alt="">SATH · साथ</div>
+    </div>
+    <div class="marquee-bar" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item"><i class="marquee-gem"></i>SATH · साथ प्राइवेट रूम</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>पासवर्ड से सुरक्षित</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>हर बार नई सुरक्षा जाँच</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>सिर्फ़ दो लोगों के बीच</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>SATH · साथ प्राइवेट रूम</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>पासवर्ड से सुरक्षित</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>हर बार नई सुरक्षा जाँच</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>सिर्फ़ दो लोगों के बीच</span>
+      </div>
+    </div>
+    <div class="lockwrap center">
+      <div class="lockmark" style="margin:0 auto 14px"><img src="img/lotus.png" data-brand-logo alt=""></div>
+      <h1 id="blk-h">यह लिंक अब नहीं खुल सकता</h1>
+      <p class="muted" id="blk-p" style="margin-top:8px">इस लिंक के सारे व्यू पूरे हो गए हैं।</p>
+    </div>
+  </section>
+
+  <!-- 7. chat -->
+  <section class="screen" id="s-chat">
+    <div class="chatwrap">
+      <div class="chathead">
+        <button class="iconbtn" id="chat-back" aria-label="पीछे"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="who">
+          <div class="n">बातचीत</div>
+          <div class="p" id="chat-state">साथ</div>
+        </div>
+      </div>
+      <div class="msgs" id="chat-list"><div class="empty">अभी कोई संदेश नहीं।</div></div>
+      <div class="composer">
+        <button class="iconbtn" id="chat-attach" aria-label="फ़ाइल"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <input id="chat-input" type="text" placeholder="संदेश लिखें…">
+        <button class="send" id="chat-send" aria-label="भेजें"><svg viewBox="0 0 24 24"><path d="M4 12l16-7-6.5 16L11 14l-7-2Z"/></svg></button>
+        <input type="file" id="chat-file" accept="image/*,video/*" style="display:none">
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="logo-data.js"></script>
+<script src="config.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

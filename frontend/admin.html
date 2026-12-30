@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="hi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070709">
+<title>साथ · एडमिन</title>
+<link rel="icon" href="img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= login ================= -->
+  <section class="screen on" id="s-login">
+    <div class="vhead">
+      <div class="brand"><img src="img/lotus.png" data-brand-logo alt="">साथ</div>
+    </div>
+    <div class="lockwrap">
+      <div class="center">
+        <div class="lockmark" style="margin:0 auto 16px"><img src="img/lotus.png" data-brand-logo alt=""></div>
+        <h1>एडमिन</h1>
+        <p class="muted small" style="margin-top:6px">एक बार पासवर्ड डालें। इस फ़ोन पर याद रहेगा।</p>
+      </div>
+      <div>
+        <input id="login-pw" type="password" autocomplete="current-password" placeholder="एडमिन पासवर्ड"
+               style="text-align:center;letter-spacing:2px;font-size:17px">
+        <p class="hint center" id="login-err" style="color:var(--red);display:none">पासवर्ड सही नहीं है।</p>
+      </div>
+      <button class="btn primary block" id="login-btn">अंदर आएँ</button>
+      <p class="tiny muted center">साथ · सिर्फ़ आपके लिए</p>
+    </div>
+  </section>
+
+  <!-- ================= main ================= -->
+  <section class="screen" id="s-main">
+    <header class="hd">
+      <img class="hd-logo" src="img/lotus.png" data-brand-logo alt="साथ">
+      <div>
+        <div class="hd-t"><b>साथ</b> - एडमिन</div>
+        <div class="hd-s">सुरक्षित · सरल · स्मार्ट</div>
+      </div>
+      <div class="hd-r">
+        <button class="iconbtn bell" id="bell-btn" aria-label="सूचनाएँ">
+          <svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13 6 9Z"/><path d="M10 18.5a2.2 2.2 0 0 0 4 0"/></svg>
+          <span class="badge zero" id="bell-badge">0</span>
+        </button>
+        <button class="iconbtn" id="more-btn" aria-label="और">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="18.8" r="1.5" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+    </header>
+
+        <div class="marquee-bar" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item"><i class="marquee-gem"></i>SATH · शाही कंट्रोल पैनल</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>लॉग लॉन्ग-प्रेस करके हटाएँ</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>एक टैप में नया रूम लिंक</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>हर बार पासवर्ड की सख़्त जाँच</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>SATH · शाही कंट्रोल पैनल</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>लॉग लॉन्ग-प्रेस करके हटाएँ</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>एक टैप में नया रूम लिंक</span>
+        <span class="marquee-item"><i class="marquee-gem"></i>हर बार पासवर्ड की सख़्त जाँच</span>
+      </div>
+    </div>
+    <div class="moderow">
+      <div class="seg2" id="mode-seg">
+        <div class="opt on" data-mode="saath">साथ</div>
+        <div class="opt" data-mode="admin">एडमिन</div>
+      </div>
+      <div class="right">
+        <button class="roundbtn" id="theme-btn" aria-label="थीम">
+          <svg viewBox="0 0 24 24"><path d="M20 13.5A8 8 0 0 1 10.5 4a8.2 8.2 0 1 0 9.5 9.5Z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button class="roundbtn" id="lock-btn" aria-label="लॉक">
+          <svg viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.6"/><path d="M8 10V7.2a4 4 0 0 1 8 0V10"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <main class="panes">
+      <!-- ---------- home (साथ) ---------- -->
+      <div class="pane on" id="pane-home">
+        <div class="banner">
+          <img class="bw" src="img/banner-woman.png" alt="">
+          <div>
+            <div class="bt">गलत पासवर्ड पर यही दिखेगा</div>
+            <div class="bs">जो फ़ोटो यहाँ रहेंगी, वही नकली गैलरी में दिखेंगी।</div>
+          </div>
+          <img class="wm" src="img/lotus.png" data-brand-logo alt="">
+        </div>
+
+        <div class="secthead">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.6" cy="10.2" r="1.5"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg></div>
+          <div>
+            <h2>डिकॉय गैलरी</h2>
+            <div class="sub" id="decoy-sub">अभी कुछ नहीं</div>
+          </div>
+          <span class="pill" id="decoy-count">0</span>
+        </div>
+        <div id="decoy-list"></div>
+
+        <div class="btnrow">
+          <button class="obtn" id="add-from-gallery">
+            <svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>
+            गैलरी से जोड़ें
+          </button>
+          <button class="obtn" id="add-photo">
+            <svg viewBox="0 0 24 24"><path d="M3 8.5A2 2 0 0 1 5 6.5h2l1.3-2h7.4L17 6.5h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="3.4"/></svg>
+            फ़ोटो जोड़ें
+          </button>
+        </div>
+        <button class="obtn" id="add-link" style="width:100%;margin-top:9px">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 15l5-3.5 4 3 3-2 6 3.5"/><circle cx="8.4" cy="9.4" r="1.3"/></svg>
+          लिंक जोड़ें
+        </button>
+
+        <div class="secthead" style="margin-top:20px">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5 6 5-12 2.5 6h4"/></svg></div>
+          <div><h2>हाल की गतिविधि</h2><div class="sub">किसने खोला, कब</div></div>
+          <button class="btn quiet sm" data-goto="log">सब देखें</button>
+        </div>
+        <div id="home-activity"></div>
+      </div>
+
+      <!-- ---------- rooms ---------- -->
+      <div class="pane" id="pane-rooms">
+        <div class="secthead" style="margin-top:6px">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div>
+          <div><h2>कमरे</h2><div class="sub">हर कमरा, उसका लिंक और डिकॉय</div></div>
+          <span class="pill" id="rooms-count">0</span>
+        </div>
+        <div id="rooms-list"></div>
+      </div>
+
+      <!-- ---------- log ---------- -->
+      <div class="pane" id="pane-log">
+        <div class="secthead" style="margin-top:6px">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg></div>
+          <div><h2>लॉग</h2><div class="sub">किसने, कब, कहाँ से खोला</div></div>
+          <button class="btn quiet sm" id="log-refresh">रीफ़्रेश</button>
+        </div>
+        <div id="log-list"></div>
+      </div>
+
+      <!-- ---------- admin ---------- -->
+      <div class="pane" id="pane-admin">
+        <div class="secthead" style="margin-top:6px">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.2c0 4.3-2.9 7.7-7 9.3-4.1-1.6-7-5-7-9.3V6Z"/><path d="M9.4 12.2l1.9 1.9 3.6-3.7"/></svg></div>
+          <div><h2>एडमिन</h2><div class="sub">सुरक्षा, सेटिंग और नियंत्रण</div></div>
+        </div>
+        <div class="card" style="overflow:hidden;margin-bottom:14px">
+          <div class="srow" id="set-lock">
+            <div class="si"><svg viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.6"/><path d="M8 10V7.2a4 4 0 0 1 8 0V10"/></svg></div>
+            <div><div class="st">पैनल लॉक करें</div><div class="ss">दोबारा पासवर्ड माँगेगा</div></div>
+            <div class="sa">›</div>
+          </div>
+          <div class="srow" id="set-theme">
+            <div class="si"><svg viewBox="0 0 24 24"><path d="M20 13.5A8 8 0 0 1 10.5 4a8.2 8.2 0 1 0 9.5 9.5Z"/></svg></div>
+            <div><div class="st">थीम</div><div class="ss" id="set-theme-sub">लाइट</div></div>
+            <div class="sa">बदलें</div>
+          </div>
+          <div class="srow" id="set-preview">
+            <div class="si"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg></div>
+            <div><div class="st">नकली गैलरी का प्रीव्यू</div><div class="ss">गलत पासवर्ड पर यही दिखेगा</div></div>
+            <div class="sa">देखें</div>
+          </div>
+          <div class="srow" id="set-refresh">
+            <div class="si"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4.5V11h-6.5"/></svg></div>
+            <div><div class="st">सब कुछ रीफ़्रेश करें</div><div class="ss">कमरे, गैलरी और लॉग</div></div>
+            <div class="sa">चलाएँ</div>
+          </div>
+        </div>
+
+        <div class="secthead"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><div><h2>जानकारी</h2><div class="sub">ऐप और सर्वर</div></div></div>
+        <div class="card" style="overflow:hidden">
+          <div class="srow"><div class="si"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.7v.1"/></svg></div>
+            <div><div class="st">साथ v3</div><div class="ss" id="about-rooms">—</div></div></div>
+          <div class="srow"><div class="si"><svg viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.2c0 4.3-2.9 7.7-7 9.3-4.1-1.6-7-5-7-9.3V6Z"/></svg></div>
+            <div><div class="st">सुरक्षा</div><div class="ss">पासवर्ड की जाँच सर्वर पर होती है · हर कमरा अलग</div></div></div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="tabbar">
+      <button class="tab on" data-pane="home">
+        <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 10v9h12v-9"/></svg>
+        <span>होम</span>
+      </button>
+      <button class="tab" data-pane="rooms">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.5 4.5"/></svg>
+        <span>कमरे</span>
+      </button>
+      <button class="tab plus" id="new-room-btn" aria-label="नया कमरा">
+        <span class="plusdot"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+      </button>
+      <button class="tab" data-pane="log">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
+        <span>लॉग</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ================= new room ================= -->
+  <section class="sheet" id="sh-new">
+    <div class="sheet-head">
+      <button class="iconbtn" data-close="sh-new"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2>नया कमरा</h2>
+      <span class="pill" style="margin-left:auto">नया लिंक</span>
+    </div>
+    <div class="sheet-body">
+      <div class="field">
+        <label>कमरे का नाम (सिर्फ़ आपको दिखेगा)</label>
+        <input id="f-name" type="text" placeholder="जैसे: रीना" autocomplete="off">
+        <p class="hint">यह नाम सामने वाले को कभी नहीं दिखेगा।</p>
+      </div>
+      <div class="field">
+        <label>क्या भेजना है</label>
+        <div class="seg" id="kind-seg">
+          <div class="opt on" data-kind="photo">फ़ोटो</div>
+          <div class="opt" data-kind="video">वीडियो</div>
+          <div class="opt" data-kind="link">लिंक</div>
+        </div>
+      </div>
+      <div class="field" id="file-field">
+        <label>फ़ाइल</label>
+        <input id="f-file" type="file" accept="image/*" style="display:none">
+        <button class="obtn" id="pick-file" style="width:100%"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg><span id="pick-file-label">फ़ाइल चुनें</span></button>
+        <p class="hint">फ़ोटो 8 MB तक, वीडियो 50 MB तक।</p>
+      </div>
+      <div class="field" id="link-field" style="display:none">
+        <label>लिंक</label>
+        <input id="f-link" type="url" placeholder="https://…" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>पासवर्ड (जो सामने वाला डालेगा)</label>
+        <input id="f-pass" type="text" placeholder="जैसे: 1234" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>कितने व्यू</label>
+        <div class="seg" id="views-seg">
+          <div class="opt" data-v="1">1</div>
+          <div class="opt" data-v="2">2</div>
+          <div class="opt on" data-v="3">3</div>
+          <div class="opt" data-v="5">5</div>
+          <div class="opt" data-v="0">असीमित</div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:18px">
+        <label>गलत पासवर्ड पर क्या दिखे</label>
+        <div class="seg" id="decoy-seg">
+          <div class="opt on" data-decoy="album">एल्बम</div>
+          <div class="opt" data-decoy="link">लिंक</div>
+        </div>
+        <p class="hint">यह सिर्फ़ इस कमरे का है। हर कमरा अपना अलग चुन सकता है।</p>
+      </div>
+      <div class="field" id="decoy-link-field" style="display:none">
+        <label>कौन-सा लिंक खुले</label>
+        <input id="f-decoy-link" type="url" placeholder="https://…" autocomplete="off">
+        <p class="hint">गलत पासवर्ड डालते ही यह लिंक खुल जाएगा।</p>
+      </div>
+      <div class="field" id="decoy-album-field">
+        <div class="card pad" style="display:flex;align-items:center;gap:10px">
+          <div style="flex:1;min-width:0">
+            <div style="font-size:13.5px;font-weight:600" id="decoy-pick-title">डिकॉय गैलरी की सारी फ़ोटो</div>
+            <div class="tiny muted" id="decoy-pick-sub">—</div>
+          </div>
+          <button class="btn ghost sm" id="decoy-pick-btn">चुनें</button>
+        </div>
+      </div>
+
+      <button class="btn primary block" id="create-btn" style="margin-top:6px">कमरा बनाएँ</button>
+      <div id="create-out" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- ================= room detail ================= -->
+  <section class="sheet" id="sh-room">
+    <div class="sheet-head">
+      <button class="iconbtn" data-close="sh-room"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div style="flex:1;min-width:0">
+        <h2 id="room-title">कमरा</h2>
+        <div class="tiny muted" id="room-presence" style="display:flex;align-items:center;gap:5px;margin-top:1px"></div>
+      </div>
+      <button class="btn ghost sm" id="room-log-btn">लॉग</button>
+    </div>
+    <div class="sheet-body" id="room-body"></div>
+  </section>
+
+  <!-- ================= chat ================= -->
+  <section class="sheet" id="sh-chat">
+    <div class="chatwrap">
+      <div class="chathead">
+        <button class="iconbtn" data-close="sh-chat"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="who">
+          <div class="n" id="chat-name">बातचीत</div>
+          <div class="p" id="chat-presence"></div>
+        </div>
+        <button class="iconbtn" id="chat-info" aria-label="जानकारी">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4M12 7.8v.1"/></svg>
+        </button>
+      </div>
+      <div class="msgs" id="chat-msgs"><div class="empty">लोड हो रहा है…</div></div>
+      <div class="composer">
+        <button class="iconbtn" id="chat-attach" aria-label="फ़ाइल"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <input id="chat-input" type="text" placeholder="संदेश लिखें…">
+        <button class="send" id="chat-send" aria-label="भेजें"><svg viewBox="0 0 24 24"><path d="M4 12l16-7-6.5 16L11 14l-7-2Z"/></svg></button>
+        <input type="file" id="chat-file" accept="image/*,video/*" style="display:none">
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= message detail ================= -->
+  <section class="sheet" id="sh-msg">
+    <div class="sheet-head">
+      <button class="iconbtn" data-close="sh-msg"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2>संदेश</h2>
+      <span class="pill" id="msg-who" style="margin-left:auto">—</span>
+    </div>
+    <div class="sheet-body msgdetail">
+      <div class="quote" id="msg-text">—</div>
+      <div class="kv"><span class="k">भेजा</span><span class="v" id="msg-sent">—</span></div>
+      <div class="kv"><span class="k">पहुँचा</span><span class="v" id="msg-delivered">—</span></div>
+      <div class="kv"><span class="k">देखा</span><span class="v" id="msg-seen">—</span></div>
+      <button class="obtn" id="msg-del" style="width:100%;margin-top:18px;color:var(--red);border-color:var(--pink-line)">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="M6.5 7l.8 12.1a1.4 1.4 0 0 0 1.4 1.3h6.6a1.4 1.4 0 0 0 1.4-1.3L17.5 7"/></svg>
+        संदेश हटाएँ
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= room log ================= -->
+  <section class="sheet" id="sh-log">
+    <div class="sheet-head">
+      <button class="iconbtn" data-close="sh-log"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2>लॉग</h2>
+      <span class="pill" id="roomlog-count" style="margin-left:auto">0</span>
+    </div>
+    <div class="sheet-body">
+      <div class="roomcard" style="padding:10px 11px">
+        <div class="linkrow" style="margin:0">
+          <svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg>
+          <span id="roomlog-link"></span>
+          <button id="roomlog-copy">कॉपी</button>
+        </div>
+      </div>
+      <div id="roomlog-list" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- ================= gallery picker ================= -->
+  <section class="sheet" id="sh-gallery">
+    <div class="sheet-head">
+      <button class="iconbtn" data-close="sh-gallery"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2 id="gal-title">पूरी गैलरी</h2>
+      <span class="pill" id="gal-count" style="margin-left:auto">0</span>
+    </div>
+    <div class="sheet-body">
+      <p class="hint" id="gal-hint" style="margin-bottom:12px">जो फ़ोटो डिकॉय में डालनी है, उस पर टैप करें। हरी पट्टी वाली पहले से जुड़ी हैं।</p>
+      <div class="gal" id="gal-grid"></div>
+      <div class="empty" id="gal-empty" style="display:none">गैलरी खाली है। पहले कोई कमरा बनाएँ।</div>
+      <button class="btn primary block" id="gal-done" style="margin-top:16px;display:none">ठीक है</button>
+    </div>
+  </section>
+
+  <!-- ================= decoy card edit ================= -->
+  <section class="sheet" id="sh-edit">
+    <div class="sheet-head">
+      <button class="iconbtn" data-close="sh-edit"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2>कार्ड बदलें</h2>
+      <span class="pill" id="edit-kind" style="margin-left:auto">फ़ोटो</span>
+    </div>
+    <div class="sheet-body">
+      <div id="edit-thumb" style="margin-bottom:14px"></div>
+      <div class="field">
+        <label>कैप्शन</label>
+        <input id="edit-cap" type="text" placeholder="जैसे: मामा के घर की छत" autocomplete="off">
+      </div>
+      <div class="field" id="edit-link-field" style="display:none">
+        <label>लिंक</label>
+        <input id="edit-link" type="url" placeholder="https://…" autocomplete="off">
+      </div>
+      <div class="field" id="edit-photo-field">
+        <label>फ़ोटो बदलें</label>
+        <button class="obtn" id="edit-replace" style="width:100%">
+          <svg viewBox="0 0 24 24"><path d="M3 8.5A2 2 0 0 1 5 6.5h2l1.3-2h7.4L17 6.5h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="3.4"/></svg>
+          नई फ़ोटो चुनें
+        </button>
+        <input type="file" id="edit-file" accept="image/*" style="display:none">
+      </div>
+      <button class="btn primary block" id="edit-save">सेव करें</button>
+      <button class="obtn" id="edit-del" style="width:100%;margin-top:9px;color:var(--red)">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="M6.5 7l.8 12.1a1.4 1.4 0 0 0 1.4 1.3h6.6a1.4 1.4 0 0 0 1.4-1.3L17.5 7"/></svg>
+        डिकॉय से हटाएँ
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= per-room decoy ================= -->
+  <section class="sheet" id="sh-decoy">
+    <div class="sheet-head">
+      <button class="iconbtn" data-close="sh-decoy"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2>इस कमरे का डिकॉय</h2>
+      <span class="pill" id="decoy-room-name" style="margin-left:auto">—</span>
+    </div>
+    <div class="sheet-body">
+      <div class="field">
+        <label>गलत पासवर्ड पर क्या दिखे</label>
+        <div class="seg" id="room-decoy-seg">
+          <div class="opt" data-decoy="album">एल्बम</div>
+          <div class="opt" data-decoy="link">लिंक</div>
+        </div>
+      </div>
+      <div class="field" id="room-decoy-link-field" style="display:none">
+        <label>कौन-सा लिंक खुले</label>
+        <input id="room-decoy-link" type="url" placeholder="https://…" autocomplete="off">
+      </div>
+      <div class="field" id="room-decoy-album-field">
+        <label>कौन-सी फ़ोटो दिखें</label>
+        <div id="room-decoy-cards"></div>
+      </div>
+      <button class="btn primary block" id="room-decoy-save">सेव करें</button>
+    </div>
+  </section>
+
+  <!-- ================= notifications ================= -->
+  <section class="sheet" id="sh-bell">
+    <div class="sheet-head">
+      <button class="iconbtn" data-close="sh-bell"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2>सूचनाएँ</h2>
+      <span class="pill" id="bell-count" style="margin-left:auto">0</span>
+    </div>
+    <div class="sheet-body" id="bell-body"></div>
+  </section>
+
+  <!-- ================= decoy preview ================= -->
+  <section class="sheet" id="sh-preview">
+    <div class="previewbar">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+      प्रीव्यू — गलत पासवर्ड डालने पर यही दिखेगा
+    </div>
+    <div class="sheet-head" style="border-bottom:0">
+      <button class="iconbtn" data-close="sh-preview"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2>नकली गैलरी</h2>
+      <span class="pill" style="margin-left:auto">परिवार</span>
+    </div>
+    <div class="sheet-body" style="padding-top:0"><div class="feed" id="preview-feed"></div></div>
+  </section>
+
+  <!-- ================= modals ================= -->
+  <div class="modal" id="md-gate">
+    <div class="box">
+      <h3 id="gate-title">पासवर्ड</h3>
+      <div class="sub" id="gate-sub">आगे बढ़ने के लिए एडमिन पासवर्ड डालें।</div>
+      <input id="gate-pw" type="password" placeholder="एडमिन पासवर्ड" autocomplete="current-password" style="text-align:center;letter-spacing:2px">
+      <div class="row gap8" style="margin-top:14px">
+        <button class="btn ghost grow" id="gate-cancel">रद्द</button>
+        <button class="btn primary grow" id="gate-ok">ठीक है</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="md-menu"><div class="box" id="menu-box"></div></div>
+
+  <div class="modal" id="md-text">
+    <div class="box">
+      <h3 id="text-title">कैप्शन</h3>
+      <div class="sub" id="text-sub"></div>
+      <input id="text-input" type="text" placeholder="">
+      <div class="row gap8" style="margin-top:14px">
+        <button class="btn ghost grow" id="text-cancel">रद्द</button>
+        <button class="btn primary grow" id="text-ok">सेव</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="logo-data.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
